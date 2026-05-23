@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erikson's Psychosocial Stages</title>
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    direction: ltr;
+    background: #0f1115;
+    color: #f1f1f1;
+    padding: 1rem;
+  }
+
+  .container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 1rem 0;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #9aa3af;
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #2d333b;
+    background: #181b22;
+    color: #f1f1f1;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    margin-bottom: 1rem;
+  }
+
+  .search-bar input::placeholder { color: #777; }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .tab {
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid #333;
+    background: #1a1d24;
+    color: #bbb;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: all 0.15s;
+  }
+
+  .tab.active { border: 2px solid; font-weight: bold; }
+
+  .tab.infancy.active    { background: #1a2a3a; color: #7ec3ff; border-color: #2d7ed6; }
+  .tab.childhood.active  { background: #1d2a16; color: #a9df7a; border-color: #5f9b2f; }
+  .tab.school.active     { background: #2a1d3a; color: #c9a8ff; border-color: #8b5cf6; }
+  .tab.adolescence.active{ background: #3b2d0d; color: #ffd56a; border-color: #ffb300; }
+  .tab.adulthood.active  { background: #3d1527; color: #ff8ab5; border-color: #e91e63; }
+  .tab.all.active        { background: #1e293b; color: #dbeafe; border-color: #4f6fd6; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: #181b22;
+    border: 1px solid #2a2e38;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    transform: translateY(-2px);
+  }
+
+  .card.expanded.infancy    { border: 2px solid #2d7ed6; }
+  .card.expanded.childhood  { border: 2px solid #5f9b2f; }
+  .card.expanded.school     { border: 2px solid #8b5cf6; }
+  .card.expanded.adolescence{ border: 2px solid #ffb300; }
+  .card.expanded.adulthood  { border: 2px solid #e91e63; }
+
+  .card-header { display: flex; align-items: center; gap: 10px; }
+
+  .badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .badge.infancy    { background: #1a2a3a; color: #7ec3ff; }
+  .badge.childhood  { background: #1d2a16; color: #a9df7a; }
+  .badge.school     { background: #2a1d3a; color: #c9a8ff; }
+  .badge.adolescence{ background: #3b2d0d; color: #ffd56a; }
+  .badge.adulthood  { background: #3d1527; color: #ff8ab5; }
+
+  .card-title { font-size: 15px; font-weight: bold; color: #fff; flex: 1; }
+  .card-subtitle { font-size: 12px; color: #9aa3af; margin-top: 3px; }
+
+  .arrow { font-size: 12px; color: #777; transition: transform 0.2s; flex-shrink: 0; }
+  .arrow.open { transform: rotate(180deg); }
+
+  .card-body {
+    margin-top: 12px;
+    border-top: 1px solid #2a2e38;
+    padding-top: 12px;
+    display: none;
+  }
+  .card-body.show { display: block; }
+
+  .section-label {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 3px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .section-text { font-size: 14px; color: #ddd; line-height: 1.75; }
+
+  .example-box {
+    background: #11141a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.75;
+    margin-top: 4px;
+    border-left: 3px solid #444;
+  }
+
+  .example-box.mcq {
+    border-left-color: #4f6fd6;
+    background: #151c2f;
+    color: #dbeafe;
+    font-style: normal;
+  }
+
+  .virtue-box {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #1e293b;
+    color: #7dd3fc;
+    border: 1px solid #2d5a8e;
+  }
+
+  .keyword-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .kw {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #20242d;
+    color: #ccc;
+    border: 1px solid #333;
+  }
+
+  .no-results { text-align: center; color: #888; padding: 2rem; font-size: 14px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+    justify-content: center;
+  }
+
+  .legend-item {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .legend-item.infancy    { background: #1a2a3a; color: #7ec3ff; }
+  .legend-item.childhood  { background: #1d2a16; color: #a9df7a; }
+  .legend-item.school     { background: #2a1d3a; color: #c9a8ff; }
+  .legend-item.adolescence{ background: #3b2d0d; color: #ffd56a; }
+  .legend-item.adulthood  { background: #3d1527; color: #ff8ab5; }
+
+  .footer-credit {
+    text-align: center;
+    margin-top: 2rem;
+    color: #777;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🧬 Erikson's Psychosocial Stages of Development</h1>
+  <p class="subtitle">Click any card to view details, examples, and exam tips</p>
+
+  <div class="legend">
+    <span class="legend-item infancy">Infancy</span>
+    <span class="legend-item childhood">Early Childhood</span>
+    <span class="legend-item school">School Age</span>
+    <span class="legend-item adolescence">Adolescence & Young Adult</span>
+    <span class="legend-item adulthood">Adulthood & Old Age</span>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search stages, virtues, or keywords..." oninput="render()" />
+  </div>
+
+  <div class="filter-tabs">
+    <div class="tab all active" onclick="setFilter('all',this)">All Stages</div>
+    <div class="tab infancy"     onclick="setFilter('infancy',this)">Infancy</div>
+    <div class="tab childhood"   onclick="setFilter('childhood',this)">Early Childhood</div>
+    <div class="tab school"      onclick="setFilter('school',this)">School Age</div>
+    <div class="tab adolescence" onclick="setFilter('adolescence',this)">Adolescence & Young Adult</div>
+    <div class="tab adulthood"   onclick="setFilter('adulthood',this)">Adulthood & Old Age</div>
+  </div>
+
+  <div class="cards-grid" id="cardsContainer"></div>
+</div>
+<div class="footer-credit">Humble project by Ziyad - R1</div>
+
+<script>
+const data = [
+  {
+    group: "infancy",
+    stage: 1,
+    age: "0–1.5 years",
+    conflict: "Trust vs. Mistrust",
+    virtue: "Hope",
+    keyword: ["Feeding", "Caregiver reliability", "Foundation of security"],
+    core: "The infant learns whether the world is a safe and reliable place based on whether caregivers consistently meet their needs. Consistent nurturing builds trust; neglect or inconsistency leads to mistrust and insecurity.",
+    success: "The child develops a basic sense of trust, hope, and security — believing the world is a safe place and people can be relied upon.",
+    failure: "Persistent mistrust, anxiety, and fear. As an adult, may struggle to form trusting relationships or feel the world is inherently dangerous.",
+    example: "A baby whose mother responds consistently to crying and feeding develops a secure attachment and grows up feeling fundamentally safe.",
+    mcq: "A 6-month-old whose needs are consistently ignored by caregivers is likely to develop — Mistrust (Stage 1 failure)"
+  },
+  {
+    group: "infancy",
+    stage: 2,
+    age: "1.5–3 years",
+    conflict: "Autonomy vs. Shame & Doubt",
+    virtue: "Will",
+    keyword: ["Toilet training", "Independence", "Parental control"],
+    core: "The toddler begins asserting independence through walking, talking, and toilet training. Supportive parenting builds autonomy; overly controlling or critical parenting leads to shame and self-doubt.",
+    success: "The child develops a sense of personal control, independence, and willpower — feeling capable of making choices.",
+    failure: "Feelings of shame, inadequacy, and persistent self-doubt. May become overly dependent on others or excessively rigid and controlling.",
+    example: "A toddler allowed to dress herself (even imperfectly) builds confidence. One who is always criticized for trying develops shame about her abilities.",
+    mcq: "A 2-year-old whose parents are overly controlling and critical during toilet training is at risk of developing — Shame & Doubt"
+  },
+  {
+    group: "childhood",
+    stage: 3,
+    age: "3–6 years",
+    conflict: "Initiative vs. Guilt",
+    virtue: "Purpose",
+    keyword: ["Play", "Leadership", "Asking questions"],
+    core: "The child begins initiating activities, asking lots of questions, and asserting control over their environment. Encouragement builds initiative; dismissing or punishing curiosity creates guilt.",
+    success: "A sense of purpose, leadership, and confidence to initiate activities and pursue goals.",
+    failure: "Excessive guilt, reluctance to try new things, and feeling that desires and initiatives are wrong or bothersome.",
+    example: "A child who is encouraged to lead games and ask questions grows up feeling purposeful. One who is constantly told 'stop asking so many questions' becomes hesitant and guilt-ridden.",
+    mcq: "A 4-year-old whose curiosity and play ideas are constantly dismissed by parents is likely to develop — Guilt (Stage 3 failure)"
+  },
+  {
+    group: "school",
+    stage: 4,
+    age: "6–12 years",
+    conflict: "Industry vs. Inferiority",
+    virtue: "Competence",
+    keyword: ["School", "Skills", "Peers", "Achievement"],
+    core: "The child begins learning academic and social skills. Success in school and peer groups builds a sense of competence; repeated failure or discouragement leads to inferiority.",
+    success: "A strong sense of competence, diligence, and confidence in one's ability to learn skills and complete tasks.",
+    failure: "Feelings of inferiority, low self-esteem, and a belief that one is less capable than peers.",
+    example: "A child who receives praise for her school projects feels capable and motivated. One who is consistently told she is 'not smart enough' develops a deep sense of inferiority.",
+    mcq: "A 9-year-old who consistently fails at school and is never encouraged is most likely to develop — Inferiority (Stage 4 failure)"
+  },
+  {
+    group: "adolescence",
+    stage: 5,
+    age: "12–18 years",
+    conflict: "Identity vs. Role Confusion",
+    virtue: "Fidelity",
+    keyword: ["Who am I?", "Identity", "Peer groups", "Values"],
+    core: "The adolescent explores different roles, values, and beliefs to form a coherent sense of identity. Successful exploration leads to a strong identity; failure leads to role confusion and uncertainty about one's place in the world.",
+    success: "A stable and clear sense of personal identity, values, and direction in life.",
+    failure: "Role confusion, identity crisis, uncertainty about who you are, and difficulty committing to values or life paths.",
+    example: "A teenager who explores different interests, social groups, and values and settles on a clear sense of self. One pressured to follow a set path without exploration may develop identity confusion.",
+    mcq: "A 16-year-old who cannot commit to any values or future direction and feels lost is experiencing — Role Confusion (Stage 5 failure)"
+  },
+  {
+    group: "adolescence",
+    stage: 6,
+    age: "18–40 years",
+    conflict: "Intimacy vs. Isolation",
+    virtue: "Love",
+    keyword: ["Romantic relationships", "Friendship", "Commitment", "Love"],
+    core: "The young adult seeks to form deep, meaningful, and committed relationships. Success leads to love and intimacy; failure leads to loneliness and emotional isolation.",
+    success: "Ability to form deep, committed relationships — romantic partnerships and close friendships based on trust.",
+    failure: "Emotional isolation, loneliness, and difficulty forming or maintaining close relationships.",
+    example: "A young adult who successfully forms a loving, committed relationship develops a deep sense of belonging and love. One who avoids vulnerability remains isolated.",
+    mcq: "A 28-year-old who avoids all close relationships and feels chronically lonely is experiencing — Isolation (Stage 6 failure)"
+  },
+  {
+    group: "adulthood",
+    stage: 7,
+    age: "40–65 years",
+    conflict: "Generativity vs. Stagnation",
+    virtue: "Care",
+    keyword: ["Raising children", "Contributing to society", "Mentoring", "Legacy"],
+    core: "The middle-aged adult focuses on contributing to the next generation through parenting, mentoring, or community work. Success leads to a sense of purpose; failure leads to stagnation and self-absorption.",
+    success: "A sense of purpose, contribution, and care for future generations — feeling that one's life has meaning beyond oneself.",
+    failure: "Stagnation, self-absorption, feeling unproductive, and a sense that life lacks meaning or contribution.",
+    example: "A person who raises children, mentors young colleagues, or contributes to their community feels a deep sense of generativity. One who focuses only on personal comfort feels stagnant.",
+    mcq: "A 50-year-old who feels his life is meaningless and has contributed nothing to others is experiencing — Stagnation (Stage 7 failure)"
+  },
+  {
+    group: "adulthood",
+    stage: 8,
+    age: "65+ years",
+    conflict: "Ego Integrity vs. Despair",
+    virtue: "Wisdom",
+    keyword: ["Life review", "Acceptance", "Wisdom", "Regret"],
+    core: "The older adult reflects on their life. If they feel it was meaningful and well-lived, they achieve ego integrity and wisdom. If filled with regret, they experience despair and fear of death.",
+    success: "A sense of fulfillment, wisdom, and acceptance of one's life and the inevitability of death.",
+    failure: "Despair, bitterness, regret over missed opportunities, and intense fear of death.",
+    example: "An elderly person who looks back on a life of love, work, and relationships with satisfaction achieves integrity. One who feels their life was wasted lives in despair.",
+    mcq: "An 80-year-old who says 'I wasted my whole life, I regret everything' is experiencing — Despair (Stage 8 failure)"
+  }
+];
+
+let currentFilter = "all";
+let expanded = {};
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function toggle(i) {
+  expanded[i] = !expanded[i];
+  render();
+}
+
+function render() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const container = document.getElementById('cardsContainer');
+  const filtered = data.map((d,i) => ({...d, idx:i})).filter(d => {
+    const matchGroup = currentFilter === 'all' || d.group === currentFilter;
+    const matchQ = !q || d.conflict.toLowerCase().includes(q) || d.virtue.toLowerCase().includes(q) || d.keyword.some(k => k.toLowerCase().includes(q)) || d.core.toLowerCase().includes(q) || d.age.toLowerCase().includes(q);
+    return matchGroup && matchQ;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="no-results">No results found.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(d => {
+    const isOpen = expanded[d.idx];
+    return `<div class="card ${d.group} ${isOpen ? 'expanded' : ''}" onclick="toggle(${d.idx})">
+      <div class="card-header">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="badge ${d.group}">Stage ${d.stage} · ${d.age}</span>
+          </div>
+          <div class="card-title" style="margin-top:5px">${d.conflict}</div>
+          <div class="card-subtitle">Virtue: ${d.virtue}</div>
+        </div>
+        <div class="arrow ${isOpen ? 'open' : ''}">▼</div>
+      </div>
+      <div class="card-body ${isOpen ? 'show' : ''}">
+        <div class="section-label">Keywords</div>
+        <div class="keyword-row">${d.keyword.map(k=>`<span class="kw">${k}</span>`).join('')}</div>
+        <div class="section-label">Core Conflict</div>
+        <div class="section-text">${d.core}</div>
+        <div class="section-label">✅ Success Outcome</div>
+        <div class="example-box">${d.success}</div>
+        <div class="section-label">❌ Failure Outcome</div>
+        <div class="example-box">${d.failure}</div>
+        <div class="section-label">Real-life Example</div>
+        <div class="example-box" style="font-style:italic">${d.example}</div>
+        <div class="section-label">Exam Example (MCQ)</div>
+        <div class="example-box mcq">${d.mcq}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>

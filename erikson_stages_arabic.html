@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مراحل إريكسون النفسية الاجتماعية</title>
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background: #0f1115;
+    color: #f1f1f1;
+    padding: 1rem;
+  }
+
+  .container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 1rem 0;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #9aa3af;
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #2d333b;
+    background: #181b22;
+    color: #f1f1f1;
+    font-size: 15px;
+    direction: rtl;
+    font-family: Arial, sans-serif;
+    margin-bottom: 1rem;
+  }
+
+  .search-bar input::placeholder { color: #777; }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .tab {
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid #333;
+    background: #1a1d24;
+    color: #bbb;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: all 0.15s;
+  }
+
+  .tab.active { border: 2px solid; font-weight: bold; }
+
+  .tab.infancy.active    { background: #1a2a3a; color: #7ec3ff; border-color: #2d7ed6; }
+  .tab.childhood.active  { background: #1d2a16; color: #a9df7a; border-color: #5f9b2f; }
+  .tab.school.active     { background: #2a1d3a; color: #c9a8ff; border-color: #8b5cf6; }
+  .tab.adolescence.active{ background: #3b2d0d; color: #ffd56a; border-color: #ffb300; }
+  .tab.adulthood.active  { background: #3d1527; color: #ff8ab5; border-color: #e91e63; }
+  .tab.all.active        { background: #1e293b; color: #dbeafe; border-color: #4f6fd6; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: #181b22;
+    border: 1px solid #2a2e38;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    transform: translateY(-2px);
+  }
+
+  .card.expanded.infancy    { border: 2px solid #2d7ed6; }
+  .card.expanded.childhood  { border: 2px solid #5f9b2f; }
+  .card.expanded.school     { border: 2px solid #8b5cf6; }
+  .card.expanded.adolescence{ border: 2px solid #ffb300; }
+  .card.expanded.adulthood  { border: 2px solid #e91e63; }
+
+  .card-header { display: flex; align-items: center; gap: 10px; }
+
+  .badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .badge.infancy    { background: #1a2a3a; color: #7ec3ff; }
+  .badge.childhood  { background: #1d2a16; color: #a9df7a; }
+  .badge.school     { background: #2a1d3a; color: #c9a8ff; }
+  .badge.adolescence{ background: #3b2d0d; color: #ffd56a; }
+  .badge.adulthood  { background: #3d1527; color: #ff8ab5; }
+
+  .card-title { font-size: 15px; font-weight: bold; color: #fff; flex: 1; }
+  .card-subtitle { font-size: 12px; color: #9aa3af; margin-top: 3px; }
+
+  .arrow { font-size: 12px; color: #777; transition: transform 0.2s; flex-shrink: 0; }
+  .arrow.open { transform: rotate(180deg); }
+
+  .card-body {
+    margin-top: 12px;
+    border-top: 1px solid #2a2e38;
+    padding-top: 12px;
+    display: none;
+  }
+  .card-body.show { display: block; }
+
+  .section-label {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 3px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .section-text { font-size: 14px; color: #ddd; line-height: 1.75; }
+
+  .example-box {
+    background: #11141a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.75;
+    margin-top: 4px;
+    border-right: 3px solid #444;
+  }
+
+  .example-box.mcq {
+    border-right-color: #4f6fd6;
+    background: #151c2f;
+    color: #dbeafe;
+    font-style: normal;
+  }
+
+  .keyword-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .kw {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #20242d;
+    color: #ccc;
+    border: 1px solid #333;
+  }
+
+  .no-results { text-align: center; color: #888; padding: 2rem; font-size: 14px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+    justify-content: center;
+  }
+
+  .legend-item {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .legend-item.infancy    { background: #1a2a3a; color: #7ec3ff; }
+  .legend-item.childhood  { background: #1d2a16; color: #a9df7a; }
+  .legend-item.school     { background: #2a1d3a; color: #c9a8ff; }
+  .legend-item.adolescence{ background: #3b2d0d; color: #ffd56a; }
+  .legend-item.adulthood  { background: #3d1527; color: #ff8ab5; }
+
+  .footer-credit {
+    text-align: center;
+    margin-top: 2rem;
+    color: #777;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+  </style>
+</head>
+<body>
+<div class="container" dir="rtl">
+  <h1>🧬 مراحل إريكسون للنمو النفسي الاجتماعي</h1>
+  <p class="subtitle">اضغط على أي بطاقة لعرض التفاصيل والأمثلة</p>
+
+  <div class="legend">
+    <span class="legend-item infancy">الرضاعة</span>
+    <span class="legend-item childhood">الطفولة المبكرة</span>
+    <span class="legend-item school">سن المدرسة</span>
+    <span class="legend-item adolescence">المراهقة والشباب</span>
+    <span class="legend-item adulthood">البلوغ والشيخوخة</span>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="ابحث عن مرحلة أو فضيلة أو كلمة مفتاحية..." oninput="render()" />
+  </div>
+
+  <div class="filter-tabs">
+    <div class="tab all active" onclick="setFilter('all',this)">كل المراحل</div>
+    <div class="tab infancy"     onclick="setFilter('infancy',this)">الرضاعة</div>
+    <div class="tab childhood"   onclick="setFilter('childhood',this)">الطفولة المبكرة</div>
+    <div class="tab school"      onclick="setFilter('school',this)">سن المدرسة</div>
+    <div class="tab adolescence" onclick="setFilter('adolescence',this)">المراهقة والشباب</div>
+    <div class="tab adulthood"   onclick="setFilter('adulthood',this)">البلوغ والشيخوخة</div>
+  </div>
+
+  <div class="cards-grid" id="cardsContainer"></div>
+</div>
+<div class="footer-credit">Humble project by Ziyad - R1</div>
+
+<script>
+const data = [
+  {
+    group: "infancy",
+    stage: 1,
+    age: "0–1.5 سنة",
+    conflict: "الثقة مقابل انعدام الثقة",
+    en: "Trust vs. Mistrust",
+    virtue: "الأمل",
+    keyword: ["الرضاعة", "موثوقية مقدم الرعاية", "أساس الأمان"],
+    core: "يتعلم الرضيع ما إذا كان العالم مكاناً آمناً وموثوقاً بناءً على مدى استجابة مقدمي الرعاية لاحتياجاته باستمرار. الرعاية المنتظمة تبني الثقة، والإهمال أو التذبذب يؤدي إلى انعدام الثقة والشعور بعدم الأمان.",
+    success: "يطور الطفل شعوراً أساسياً بالثقة والأمل والأمان — يؤمن بأن العالم مكان آمن وأن الناس يمكن الاعتماد عليهم.",
+    failure: "انعدام الثقة المستمر، والقلق، والخوف. وفي مرحلة البلوغ قد يجد صعوبة في بناء علاقات قائمة على الثقة.",
+    example: "رضيع تستجيب أمه باستمرار لبكائه واحتياجاته يطور ارتباطاً آمناً وينشأ بشعور أساسي بالأمان.",
+    mcq: "طفل عمره 6 أشهر يُتجاهل باستمرار من قِبل مقدمي الرعاية — من المرجح أن يطور انعدام الثقة (فشل المرحلة الأولى)"
+  },
+  {
+    group: "infancy",
+    stage: 2,
+    age: "1.5–3 سنوات",
+    conflict: "الاستقلالية مقابل الخجل والشك",
+    en: "Autonomy vs. Shame & Doubt",
+    virtue: "الإرادة",
+    keyword: ["تدريب الحمام", "الاستقلالية", "السيطرة الوالدية"],
+    core: "يبدأ الطفل في إثبات استقلاليته عبر المشي والكلام وتدريب الحمام. الأسلوب الداعم يبني الاستقلالية، بينما الأسلوب المتسلط أو الانتقادي يؤدي إلى الخجل والشك بالنفس.",
+    success: "يطور الطفل شعوراً بالتحكم الشخصي والاستقلالية والإرادة — يشعر بأنه قادر على اتخاذ قراراته.",
+    failure: "الشعور بالخجل وعدم الكفاءة والشك المستمر بالنفس. قد يصبح معتمداً على الآخرين أو متصلباً ومتحكماً بشكل مفرط.",
+    example: "طفلة تُسمح لها بارتداء ملابسها بنفسها (حتى لو بشكل غير مثالي) تبني الثقة بالنفس. أما التي تُنتقد دائماً فتطور خجلاً من قدراتها.",
+    mcq: "طفل عمره سنتان والداه متسلطان ومنتقدان جداً أثناء تدريب الحمام — في خطر تطوير الخجل والشك (فشل المرحلة الثانية)"
+  },
+  {
+    group: "childhood",
+    stage: 3,
+    age: "3–6 سنوات",
+    conflict: "المبادرة مقابل الذنب",
+    en: "Initiative vs. Guilt",
+    virtue: "الهدف",
+    keyword: ["اللعب", "القيادة", "طرح الأسئلة"],
+    core: "يبدأ الطفل في اتخاذ المبادرة وطرح الأسئلة والتحكم في بيئته. التشجيع يبني المبادرة، بينما رفض الفضول أو معاقبته يولّد شعوراً بالذنب.",
+    success: "شعور بالهدف والقيادة والثقة في المبادرة ومتابعة الأهداف.",
+    failure: "ذنب مفرط، تردد في تجربة أشياء جديدة، والشعور بأن الرغبات والمبادرات خاطئة أو مزعجة.",
+    example: "طفل يُشجَّع على قيادة الألعاب وطرح الأسئلة ينشأ بشعور بالهدف. أما من يُقال له دائماً 'لا تسأل كثيراً' فيصبح متردداً ومثقلاً بالذنب.",
+    mcq: "طفلة عمرها 4 سنوات يُرفض فضولها وأفكارها اللعبية باستمرار من والديها — من المرجح أن تطور الذنب (فشل المرحلة الثالثة)"
+  },
+  {
+    group: "school",
+    stage: 4,
+    age: "6–12 سنة",
+    conflict: "الاجتهاد مقابل النقص",
+    en: "Industry vs. Inferiority",
+    virtue: "الكفاءة",
+    keyword: ["المدرسة", "المهارات", "الأقران", "الإنجاز"],
+    core: "يبدأ الطفل في تعلم المهارات الأكاديمية والاجتماعية. النجاح في المدرسة والتفاعل مع الأقران يبني شعوراً بالكفاءة، بينما الفشل المتكرر والإحباط يؤديان إلى شعور بالنقص.",
+    success: "شعور قوي بالكفاءة والمثابرة والثقة في القدرة على تعلم المهارات وإنجاز المهام.",
+    failure: "شعور بالنقص وتدني الثقة بالنفس والاعتقاد بأنه أقل كفاءة من أقرانه.",
+    example: "طفلة تُمدح على مشاريعها المدرسية تشعر بالكفاءة والتحفيز. أما من يُقال لها باستمرار 'أنت لست ذكية كافياً' فتطور شعوراً عميقاً بالنقص.",
+    mcq: "طفل عمره 9 سنوات يرسب باستمرار في المدرسة دون أي تشجيع — الأرجح أن يطور النقص (فشل المرحلة الرابعة)"
+  },
+  {
+    group: "adolescence",
+    stage: 5,
+    age: "12–18 سنة",
+    conflict: "الهوية مقابل التشتت",
+    en: "Identity vs. Role Confusion",
+    virtue: "الإخلاص",
+    keyword: ["من أنا؟", "الهوية", "مجموعات الأقران", "القيم"],
+    core: "يستكشف المراهق أدواراً وقيماً ومعتقدات مختلفة لتكوين هوية متماسكة. الاستكشاف الناجح يؤدي إلى هوية راسخة، والفشل يؤدي إلى تشتت الدور والغموض حول مكانه في العالم.",
+    success: "شعور ثابت وواضح بالهوية الشخصية والقيم والتوجه في الحياة.",
+    failure: "تشتت الدور وأزمة الهوية وعدم اليقين بشأن الذات وصعوبة الالتزام بقيم أو مسارات حياتية.",
+    example: "مراهق يستكشف اهتمامات وجماعات اجتماعية وقيماً مختلفة ويصل إلى هوية واضحة. أما من يُضغط عليه لاتباع مسار محدد دون استكشاف فقد يطور تشتتاً في الهوية.",
+    mcq: "مراهق عمره 16 سنة لا يستطيع الالتزام بأي قيم أو توجه مستقبلي ويشعر بالضياع — يعاني من تشتت الدور (فشل المرحلة الخامسة)"
+  },
+  {
+    group: "adolescence",
+    stage: 6,
+    age: "18–40 سنة",
+    conflict: "الألفة مقابل العزلة",
+    en: "Intimacy vs. Isolation",
+    virtue: "الحب",
+    keyword: ["العلاقات الرومانسية", "الصداقة", "الالتزام", "الحب"],
+    core: "يسعى الشاب إلى تكوين علاقات عميقة وذات معنى وملتزمة. النجاح يؤدي إلى الحب والألفة، والفشل يؤدي إلى الوحدة والعزلة العاطفية.",
+    success: "القدرة على تكوين علاقات عميقة وملتزمة — شراكات رومانسية وصداقات حميمة قائمة على الثقة.",
+    failure: "العزلة العاطفية والوحدة وصعوبة تكوين العلاقات الحميمة أو الحفاظ عليها.",
+    example: "شاب يكوّن علاقة حب ملتزمة يطور شعوراً عميقاً بالانتماء والحب. أما من يتجنب الانكشاف العاطفي فيبقى في عزلة.",
+    mcq: "شاب عمره 28 سنة يتجنب جميع العلاقات الحميمة ويشعر بالوحدة المزمنة — يعاني من العزلة (فشل المرحلة السادسة)"
+  },
+  {
+    group: "adulthood",
+    stage: 7,
+    age: "40–65 سنة",
+    conflict: "التوليد مقابل الركود",
+    en: "Generativity vs. Stagnation",
+    virtue: "الاهتمام",
+    keyword: ["تربية الأبناء", "المساهمة في المجتمع", "الإرشاد", "الإرث"],
+    core: "يركز الشخص في منتصف العمر على المساهمة في الجيل القادم عبر الأبوة أو الإرشاد أو العمل المجتمعي. النجاح يعطي شعوراً بالهدف، والفشل يؤدي إلى الركود والانغماس في الذات.",
+    success: "شعور بالهدف والمساهمة والاهتمام بالأجيال القادمة — الإحساس بأن للحياة معنى يتجاوز الذات.",
+    failure: "الركود والانغماس في الذات والشعور بعدم الإنتاجية وافتقار الحياة إلى المعنى.",
+    example: "شخص يربي أبناءه ويرشد زملاءه الصغار أو يساهم في مجتمعه يشعر بالتوليد العميق. أما من يركز فقط على راحته الشخصية فيشعر بالركود.",
+    mcq: "رجل عمره 50 سنة يشعر أن حياته بلا معنى ولم يساهم في شيء — يعاني من الركود (فشل المرحلة السابعة)"
+  },
+  {
+    group: "adulthood",
+    stage: 8,
+    age: "65 سنة فما فوق",
+    conflict: "تكامل الأنا مقابل اليأس",
+    en: "Ego Integrity vs. Despair",
+    virtue: "الحكمة",
+    keyword: ["مراجعة الحياة", "القبول", "الحكمة", "الندم"],
+    core: "يستعرض كبير السن حياته. إذا شعر أنها كانت ذات معنى وعاشها بشكل جيد يحقق تكامل الأنا والحكمة. وإذا كانت مليئة بالندم يعيش اليأس والخوف من الموت.",
+    success: "شعور بالرضا والحكمة وقبول مسيرة الحياة وحتمية الموت.",
+    failure: "اليأس والمرارة والندم على الفرص الضائعة والخوف الشديد من الموت.",
+    example: "مسن يتطلع إلى حياة من الحب والعمل والعلاقات براضٍ يحقق التكامل. أما من يشعر أن حياته ضاعت فيعيش في يأس.",
+    mcq: "مسن عمره 80 سنة يقول: 'أضعت حياتي كلها، أندم على كل شيء' — يعاني من اليأس (فشل المرحلة الثامنة)"
+  }
+];
+
+let currentFilter = "all";
+let expanded = {};
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+function toggle(i) {
+  expanded[i] = !expanded[i];
+  render();
+}
+
+function render() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const container = document.getElementById('cardsContainer');
+  const filtered = data.map((d,i) => ({...d, idx:i})).filter(d => {
+    const matchGroup = currentFilter === 'all' || d.group === currentFilter;
+    const matchQ = !q || d.conflict.includes(q) || d.virtue.includes(q) || d.keyword.some(k => k.includes(q)) || d.core.includes(q) || d.age.includes(q) || d.en.toLowerCase().includes(q);
+    return matchGroup && matchQ;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="no-results">لا توجد نتائج للبحث</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(d => {
+    const isOpen = expanded[d.idx];
+    return `<div class="card ${d.group} ${isOpen ? 'expanded' : ''}" onclick="toggle(${d.idx})">
+      <div class="card-header">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="badge ${d.group}">مرحلة ${d.stage} · ${d.age}</span>
+          </div>
+          <div class="card-title" style="margin-top:5px">${d.conflict}</div>
+          <div class="card-subtitle">${d.en} · الفضيلة: ${d.virtue}</div>
+        </div>
+        <div class="arrow ${isOpen ? 'open' : ''}">▼</div>
+      </div>
+      <div class="card-body ${isOpen ? 'show' : ''}">
+        <div class="section-label">الكلمات المفتاحية</div>
+        <div class="keyword-row">${d.keyword.map(k=>`<span class="kw">${k}</span>`).join('')}</div>
+        <div class="section-label">الصراع الأساسي</div>
+        <div class="section-text">${d.core}</div>
+        <div class="section-label">✅ نتيجة النجاح</div>
+        <div class="example-box">${d.success}</div>
+        <div class="section-label">❌ نتيجة الفشل</div>
+        <div class="example-box">${d.failure}</div>
+        <div class="section-label">مثال من الحياة</div>
+        <div class="example-box" style="font-style:italic">${d.example}</div>
+        <div class="section-label">مثال للامتحان (MCQ)</div>
+        <div class="example-box mcq">${d.mcq}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>
